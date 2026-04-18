@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Page</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+form label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+form textarea {
+    width: 100%;
+    resize: vertical;
+}
+
+button {
+    background-color: #333;
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+.hidden {
+    display: none;
+}
+
+#confirmation {
+    text-align: center;
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #2ecc71;
+    color: white;
+    border-radius: 5px;
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Feedback Page</h1>
+    </header>
+    <main>
+        <form id="feedbackForm">
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="email">Your Email:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="feedback">Your Feedback:</label>
+            <textarea id="feedback" name="feedback" rows="4" required></textarea>
+            
+            <button type="submit">Submit Feedback</button>
+        </form>
+        <div id="confirmation" class="hidden">
+            <p>Thank you for your feedback!</p>
+        </div>
+    </main>
+    <script>
+        const feedbackForm = document.getElementById('feedbackForm');
+const confirmation = document.getElementById('confirmation');
+
+feedbackForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    
+    const formData = new FormData(feedbackForm);
+    const feedbackData = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        feedback: formData.get('feedback')
+    };
+    
+    // Simulate sending feedback to server with a delay
+    setTimeout(() => {
+        feedbackForm.classList.add('hidden');
+        confirmation.classList.remove('hidden');
+    }, 1000);
+});
+
+    </script>
+</body>
+</html>

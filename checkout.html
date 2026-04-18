@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>checkout</title>
+</head>
+
+<body>
+    <h1>Checkout</h1>
+
+    <div id="cart-items">
+        <!-- Display selected items and quantities here -->
+    </div>
+
+    <div id="shipping-details">
+        <!-- Collect shipping information here -->
+    </div>
+
+    <div id="payment-details">
+        <!-- Collect payment information here -->
+    </div>
+
+    <button id="place-order">Place Order</button>
+
+    <script src="checkout.js">
+        // Get references to important elements
+        const cartItemsDiv = document.getElementById('cart-items');
+        const shippingDetailsDiv = document.getElementById('shipping-details');
+        const paymentDetailsDiv = document.getElementById('payment-details');
+        const placeOrderButton = document.getElementById('place-order');
+
+        // Sample data (replace with your own data)
+        const selectedItems = [
+            { name: 'Product 1', price: 20, quantity: 2 },
+            { name: 'Product 2', price: 15, quantity: 1 }
+        ];
+
+        // Display selected items in the cart
+        function displayCartItems() {
+            cartItemsDiv.innerHTML = '';
+            selectedItems.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.innerHTML = `${item.name} - $${item.price} x ${item.quantity}`;
+                cartItemsDiv.appendChild(itemDiv);
+            });
+        }
+
+        // Display shipping information form
+        function displayShippingForm() {
+            shippingDetailsDiv.innerHTML = `
+        <h2>Shipping Information</h2>
+        <input type="text" placeholder="Name">
+        <input type="text" placeholder="Address">
+        <!-- More shipping fields -->
+    `;
+        }
+
+        // Display payment information form
+        function displayPaymentForm() {
+            paymentDetailsDiv.innerHTML = `
+        <h2>Payment Information</h2>
+        <input type="text" placeholder="Card Number">
+        <input type="text" placeholder="Expiration Date">
+        <!-- More payment fields -->
+    `;
+        }
+
+        // Handle the place order button click
+        placeOrderButton.addEventListener('click', () => {
+            // Implement order placement logic here
+        });
+
+        // Initialize the checkout process
+        displayCartItems();
+        displayShippingForm();
+        displayPaymentForm();
+
+    </script>
+
+
+</body>
+
+</html>

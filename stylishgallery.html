@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stylish Gallery with Filter</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.filter-container {
+    text-align: center;
+    margin: 20px;
+}
+
+.filter-button {
+    padding: 8px 20px;
+    margin: 5px;
+    background-color: #3498db;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.filter-button.active {
+    background-color: #2c3e50;
+}
+
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 1000px;
+}
+
+.gallery-item {
+    margin: 10px;
+}
+
+.gallery-item img {
+    max-width: 100%;
+    border-radius: 5px;
+    box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05);
+}
+
+    </style>
+</head>
+<body>
+    <h1>Stylish Gallery with Filter</h1>
+    
+    <div id="filter-options" class="filter-container">
+        <button class="filter-button active" data-category="all">All</button>
+        <button class="filter-button" data-category="nature">Nature</button>
+        <button class="filter-button" data-category="city">City</button>
+        <button class="filter-button" data-category="architecture">Architecture</button>
+    </div>
+    
+    <div id="image-gallery" class="gallery-container">
+        <!-- Images will be displayed here -->
+    </div>
+    
+    <script src="script.js">
+        const filterButtons = document.querySelectorAll('.filter-button');
+const imageGallery = document.getElementById('image-gallery');
+
+// Sample image data
+const images = [
+    { url: 'image1.jpg', category: 'nature' },
+    { url: 'image2.jpg', category: 'city' },
+    { url: 'image3.jpg', category: 'architecture' },
+    // More image objects
+];
+
+// Display images in the gallery
+function displayImages(imagesToShow) {
+    imageGallery.innerHTML = '';
+    imagesToShow.forEach(image => {
+        const imgElement = document.createElement('img');
+        imgElement.src = image.url;
+        imgElement.alt = image.category;
+        imgElement.classList.add('gallery-item');
+        imageGallery.appendChild(imgElement);
+    });
+}
+
+// Filter images based on category
+function filterImages(category) {
+    if (category === 'all') {
+        return images;
+    } else {
+        return images.filter(image => image.category === category);
+    }
+}
+
+// Initialize the gallery
+function initializeGallery() {
+    displayImages(images);
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const selectedCategory = button.getAttribute('data-category');
+            const filteredImages = filterImages(selectedCategory);
+            displayImages(filteredImages);
+        });
+    });
+}
+
+// Start the gallery initialization
+initializeGallery();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gallery with API Filter</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body>
+    <h1>Gallery with API Filter</h1>
+    
+    <div id="filter-options">
+        <button class="filter-button" data-category="all">All</button>
+        <button class="filter-button" data-category="nature">Nature</button>
+        <button class="filter-button" data-category="city">City</button>
+        <!-- Add more filter buttons -->
+    </div>
+    
+    <div id="image-gallery">
+        <!-- Images will be displayed here -->
+    </div>
+    
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-button');
+const imageGallery = document.getElementById('image-gallery');
+
+// Sample JSON API URL
+const apiURL = 'https://example.com/api/images';
+
+// Fetch images from the API
+async function fetchImages() {
+    try {
+        const response = await fetch(apiURL);
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error fetching images:', error);
+    }
+}
+
+// Display images in the gallery
+function displayImages(images) {
+    imageGallery.innerHTML = '';
+    images.forEach(image => {
+        const imgElement = document.createElement('img');
+        imgElement.src = image.url;
+        imgElement.alt = image.title;
+        imageGallery.appendChild(imgElement);
+    });
+}
+
+// Filter images based on category
+function filterImages(category, images) {
+    if (category === 'all') {
+        return images;
+    } else {
+        return images.filter(image => image.category === category);
+    }
+}
+
+// Initialize the gallery
+async function initializeGallery() {
+    const images = await fetchImages();
+    displayImages(images);
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const selectedCategory = button.getAttribute('data-category');
+            const filteredImages = filterImages(selectedCategory, images);
+            displayImages(filteredImages);
+        });
+    });
+}
+
+// Start the gallery initialization
+initializeGallery();
+
+    </script>
+    <script>
+        [
+    {
+        "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeRaW3sJFN__CB6O_h4ODLlUeYSkT8ntulN159VMvs&s",
+        "title": "Nature Image 1",
+        "category": "nature"
+    },
+    {
+        "url": "",
+        "title": "City Image 1",
+        "category": "city"
+    },
+    // More image objects
+]
+
+    </script>
+</body>
+</html>

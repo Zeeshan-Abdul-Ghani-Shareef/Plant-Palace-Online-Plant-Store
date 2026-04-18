@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Engine</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.search-container {
+    text-align: center;
+    margin: 20px auto;
+}
+
+#search-input {
+    padding: 10px;
+    width: 70%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#search-button {
+    padding: 10px 20px;
+    background-color: #3498db;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.results-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.result-item {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    background-color: white;
+}
+
+.result-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.result-url {
+    color: #3498db;
+}
+
+    </style>
+</head>
+<body>
+    <h1>Search Engine</h1>
+    
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="Enter your search query">
+        <button id="search-button">Search</button>
+    </div>
+    
+    <div id="search-results" class="results-container">
+        <!-- Search results will be displayed here -->
+    </div>
+    
+    <script src="script.js">
+        const searchButton = document.getElementById('search-button');
+const searchInput = document.getElementById('search-input');
+const searchResults = document.getElementById('search-results');
+
+// Sample search results data
+const searchResultsData = [
+    {
+        title: 'Sample Result 1',
+        url: 'https://example.com/result1'
+    },
+    {
+        title: 'Sample Result 2',
+        url: 'https://example.com/result2'
+    },
+    // More search results
+];
+
+// Display search results
+function displaySearchResults(query) {
+    searchResults.innerHTML = '';
+
+    searchResultsData.forEach(result => {
+        if (result.title.toLowerCase().includes(query.toLowerCase())) {
+            const resultItem = document.createElement('div');
+            resultItem.classList.add('result-item');
+            
+            const resultTitle = document.createElement('div');
+            resultTitle.classList.add('result-title');
+            resultTitle.textContent = result.title;
+            
+            const resultUrl = document.createElement('a');
+            resultUrl.classList.add('result-url');
+            resultUrl.href = result.url;
+            resultUrl.textContent = result.url;
+            
+            resultItem.appendChild(resultTitle);
+            resultItem.appendChild(resultUrl);
+            
+            searchResults.appendChild(resultItem);
+        }
+    });
+}
+
+// Handle search button click
+searchButton.addEventListener('click', () => {
+    const query = searchInput.value;
+    displaySearchResults(query);
+});
+
+// Handle Enter key press in the search input
+searchInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+        const query = searchInput.value;
+        displaySearchResults(query);
+    }
+});
+
+    </script>
+</body>
+</html>

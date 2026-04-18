@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wishlist Page</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.wishlist-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.wishlist-item {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.wishlist-item img {
+    max-width: 100%;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+    </style>
+</head>
+<body>
+    <h1>My Wishlist</h1>
+    
+    <div id="wishlist" class="wishlist-container">
+        <!-- Wishlist items will be displayed here -->
+    </div>
+    
+    <script src="script.js">
+        const wishlistContainer = document.getElementById('wishlist');
+
+// Sample wishlist data
+const wishlistItems = [
+    {
+        name: 'Product 1',
+        price: 50,
+        image: 'product1.jpg',
+        link: 'https://example.com/product1'
+    },
+    {
+        name: 'Product 2',
+        price: 75,
+        image: 'product2.jpg',
+        link: 'https://example.com/product2'
+    },
+    // More wishlist items
+];
+
+// Display wishlist items
+function displayWishlistItems() {
+    wishlistContainer.innerHTML = '';
+    wishlistItems.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.classList.add('wishlist-item');
+        
+        const image = document.createElement('img');
+        image.src = item.image;
+        image.alt = item.name;
+        
+        const name = document.createElement('h2');
+        name.textContent = item.name;
+        
+        const price = document.createElement('p');
+        price.textContent = `$${item.price}`;
+        
+        const link = document.createElement('a');
+        link.href = item.link;
+        link.textContent = 'View Product';
+        
+        itemDiv.appendChild(image);
+        itemDiv.appendChild(name);
+        itemDiv.appendChild(price);
+        itemDiv.appendChild(link);
+        
+        wishlistContainer.appendChild(itemDiv);
+    });
+}
+
+// Initialize the wishlist page
+displayWishlistItems();
+
+    </script>
+</body>
+</html>
