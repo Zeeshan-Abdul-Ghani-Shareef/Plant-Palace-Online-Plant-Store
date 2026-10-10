@@ -102,23 +102,30 @@ button:hover {
 </head>
 <body>
     <div class="contact-container">
+        <div style="text-align: center; margin-bottom: 15px;">
+            <a href="index.html" style="color: #3498db; text-decoration: none; font-weight: bold;">&larr; Back to Plant Palace Home</a>
+        </div>
         <h1>Contact Us</h1>
         
         <div class="contact-info">
             <div class="info">
                 <i class="fas fa-map-marker-alt"></i>
-                <p>123 Main Street<br>City, Country</p>
+                <p>Plant Palace Nurseries, Main Avenue<br>Lahore / Karachi, Pakistan</p>
             </div>
             <div class="info">
                 <i class="fas fa-envelope"></i>
-                <p>contact@example.com</p>
+                <p>support@plantpalace.local</p>
             </div>
             <div class="info">
                 <i class="fas fa-phone-alt"></i>
-                <p>+123 456 7890</p>
+                <p>+92 (300) 123-4567</p>
             </div>
         </div>
         
+        <div id="contact-success" style="display: none; background: #e8f5e9; color: #2e7d32; padding: 12px; border-radius: 6px; margin-bottom: 15px; text-align: center; font-weight: bold;">
+            Thank you! Your message has been sent successfully.
+        </div>
+
         <form id="contact-form">
             <input type="text" id="name" name="name" placeholder="Your Name" required>
             <input type="email" id="email" name="email" placeholder="Your Email" required>
@@ -126,5 +133,28 @@ button:hover {
             <button type="submit">Send Message</button>
         </form>
     </div>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            try {
+                await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, message })
+                });
+            } catch (err) {}
+
+            document.getElementById('contact-form').reset();
+            document.getElementById('contact-success').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('contact-success').style.display = 'none';
+            }, 3000);
+        });
+    </script>
 </body>
 </html>

@@ -1,94 +1,136 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Gallery with API Filter</title>
+    <title>Gallery with Filter – Plant Palace</title>
     <link rel="stylesheet" type="text/css" href="styles.css">
+    <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+        .filter-btn {
+            padding: 8px 18px;
+            margin: 4px;
+            border: none;
+            border-radius: 20px;
+            background-color: #e0e0e0;
+            color: #333;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background-color: #2e7d32;
+            color: white;
+        }
+    </style>
 </head>
 <body>
-    <h1>Gallery with API Filter</h1>
-    
-    <div id="filter-options">
-        <button class="filter-button" data-category="all">All</button>
-        <button class="filter-button" data-category="nature">Nature</button>
-        <button class="filter-button" data-category="city">City</button>
-        <!-- Add more filter buttons -->
-    </div>
-    
-    <div id="image-gallery">
-        <!-- Images will be displayed here -->
+    <div style="max-width: 1100px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h1 style="color: #2e7d32; margin: 0;">Plant Gallery with Filter</h1>
+            <a href="index.html" class="btn btn-outline-success btn-sm">&larr; Back to Store</a>
+        </div>
+        
+        <div id="filter-options" style="text-align: center; margin-bottom: 25px;">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="Cactus & Succulents">Succulents</button>
+            <button class="filter-btn" data-category="Air Purifiers">Air Purifiers</button>
+            <button class="filter-btn" data-category="One of a Kind">Bonsai & Rare</button>
+            <button class="filter-btn" data-category="out_door">Outdoor</button>
+        </div>
+        
+        <div id="image-gallery" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+            <!-- Images will be displayed here -->
+        </div>
     </div>
     
     <script>
-        const filterButtons = document.querySelectorAll('.filter-button');
-const imageGallery = document.getElementById('image-gallery');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const imageGallery = document.getElementById('image-gallery');
 
-// Sample JSON API URL
-const apiURL = 'https://example.com/api/images';
+        // Fetch images from product.json
+        async function fetchImages() {
+            try {
+                const response = await fetch('product.json');
+                const data = await response.json();
+                const list = [];
+                for (const [category, items] of Object.entries(data)) {
+                    items.forEach(item => {
+                        list.push({
+                            url: item.products_img,
+                            title: item.products_name,
+                            category: category,
+                            price: item.products_price
+                        });
+                    });
+                }
+                return list;
+            } catch (error) {
+                console.error('Error fetching images:', error);
+                return [];
+            }
+        }
 
-// Fetch images from the API
-async function fetchImages() {
-    try {
-        const response = await fetch(apiURL);
-        const data = await response.json();
-        return data;
-    } catch (error) {
-        console.error('Error fetching images:', error);
-    }
-}
+        // Display images in the gallery
+        function displayImages(images) {
+            imageGallery.innerHTML = '';
+            images.forEach(image => {
+                const card = document.createElement('div');
+                card.style.background = 'white';
+                card.style.borderRadius = '10px';
+                card.style.boxShadow = '0 3px 10px rgba(0,0,0,0.06)';
+                card.style.overflow = 'hidden';
+                card.style.width = '240px';
+                card.style.textAlign = 'center';
 
-// Display images in the gallery
-function displayImages(images) {
-    imageGallery.innerHTML = '';
-    images.forEach(image => {
-        const imgElement = document.createElement('img');
-        imgElement.src = image.url;
-        imgElement.alt = image.title;
-        imageGallery.appendChild(imgElement);
-    });
-}
+                const imgElement = document.createElement('img');
+                imgElement.src = image.url;
+                imgElement.alt = image.title;
+                imgElement.style.width = '100%';
+                imgElement.style.height = '190px';
+                imgElement.style.objectFit = 'cover';
+                imgElement.onerror = () => { imgElement.src = 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=500&q=80'; };
 
-// Filter images based on category
-function filterImages(category, images) {
-    if (category === 'all') {
-        return images;
-    } else {
-        return images.filter(image => image.category === category);
-    }
-}
+                const label = document.createElement('div');
+                label.style.padding = '12px';
+                label.innerHTML = `<div style="font-weight:600; font-size:14px; margin-bottom:4px;">${image.title}</div><div style="color:#2e7d32; font-weight:700;">${image.price || ''}</div>`;
 
-// Initialize the gallery
-async function initializeGallery() {
-    const images = await fetchImages();
-    displayImages(images);
+                card.appendChild(imgElement);
+                card.appendChild(label);
+                imageGallery.appendChild(card);
+            });
+        }
 
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            const selectedCategory = button.getAttribute('data-category');
-            const filteredImages = filterImages(selectedCategory, images);
-            displayImages(filteredImages);
-        });
-    });
-}
+        // Filter images based on category
+        function filterImages(category, images) {
+            if (category === 'all') {
+                return images;
+            } else {
+                return images.filter(image => image.category === category);
+            }
+        }
 
-// Start the gallery initialization
-initializeGallery();
+        // Initialize the gallery
+        async function initializeGallery() {
+            const images = await fetchImages();
+            displayImages(images);
 
-    </script>
-    <script>
-        [
-    {
-        "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeRaW3sJFN__CB6O_h4ODLlUeYSkT8ntulN159VMvs&s",
-        "title": "Nature Image 1",
-        "category": "nature"
-    },
-    {
-        "url": "",
-        "title": "City Image 1",
-        "category": "city"
-    },
-    // More image objects
-]
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    button.classList.add('active');
 
+                    const selectedCategory = button.getAttribute('data-category');
+                    const filteredImages = filterImages(selectedCategory, images);
+                    displayImages(filteredImages);
+                });
+            });
+        }
+
+        initializeGallery();
     </script>
 </body>
 </html>

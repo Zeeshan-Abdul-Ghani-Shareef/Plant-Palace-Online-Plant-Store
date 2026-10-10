@@ -1,0 +1,6 @@
+{
+  "name": "Plant Palace – Online Plant Store",
+  "description": "A web-based plant marketplace enabling users to browse, filter, search, and purchase plants online with cart, wishlist, blogs, and plant care guides.",
+  "permissions": [],
+  "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

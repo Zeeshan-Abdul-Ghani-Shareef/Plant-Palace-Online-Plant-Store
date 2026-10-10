@@ -66,8 +66,12 @@ h1 {
 <body>
     <h1>Search Engine</h1>
     
+    <div style="text-align: center; margin-bottom: 10px;">
+        <a href="index.html" style="color: #3498db; text-decoration: none; font-weight: bold;">&larr; Back to Plant Palace Home</a>
+    </div>
+
     <div class="search-container">
-        <input type="text" id="search-input" placeholder="Enter your search query">
+        <input type="text" id="search-input" placeholder="Search plants, care guides, categories...">
         <button id="search-button">Search</button>
     </div>
     
@@ -75,47 +79,81 @@ h1 {
         <!-- Search results will be displayed here -->
     </div>
     
-    <script src="script.js">
+    <script>
         const searchButton = document.getElementById('search-button');
 const searchInput = document.getElementById('search-input');
 const searchResults = document.getElementById('search-results');
 
-// Sample search results data
-const searchResultsData = [
-    {
-        title: 'Sample Result 1',
-        url: 'https://example.com/result1'
-    },
-    {
-        title: 'Sample Result 2',
-        url: 'https://example.com/result2'
-    },
-    // More search results
+let searchResultsData = [
+    { title: 'Plant Palace Home & Catalog', url: 'index.html', desc: 'Browse the full store of succulents, air purifiers, and bonsai.' },
+    { title: 'The Healing Power of Aloe Vera', url: 'blogs.html', desc: 'Discover skincare, digestive, and home remedies using Aloe.' },
+    { title: 'Indoor Plants for Low Light Conditions', url: 'blog1.html', desc: 'Top 10 resilient house plants that thrive in shade.' },
+    { title: 'The Art of Propagating Succulents', url: 'blog2.html', desc: 'Step-by-step beginner guide to propagate plant cuttings.' },
+    { title: 'Creating a Tranquil Zen Garden', url: 'blog3.html', desc: 'Design tips and plant selections for a relaxing sanctuary.' },
+    { title: 'Filter Photo Gallery', url: 'filtergallery.html', desc: 'Interactive category gallery view.' },
+    { title: 'Stylish Plant Showcase', url: 'stylishgallery.html', desc: 'High-resolution showcase of curated greenery.' },
+    { title: 'Customer Feedback & Reviews', url: 'feedback.html', desc: 'Submit testimonials and feedback.' },
+    { title: 'Plant Palace Helpline & Contact', url: 'contact.html', desc: 'Reach our gardening and nursery experts.' }
 ];
+
+// Also fetch products to include in search
+fetch('product.json').then(r => r.json()).then(data => {
+    for (const [category, items] of Object.entries(data)) {
+        items.forEach(item => {
+            searchResultsData.push({
+                title: `${item.products_name} (${category})`,
+                url: `product.html?name=${encodeURIComponent(item.products_name)}&price=${encodeURIComponent(item.products_price)}&desc=${encodeURIComponent(item.products_description)}&img=${encodeURIComponent(item.products_img)}`,
+                desc: item.products_description
+            });
+        });
+    }
+}).catch(() => {});
 
 // Display search results
 function displaySearchResults(query) {
     searchResults.innerHTML = '';
+    const q = query.toLowerCase().trim();
+    if (!q) {
+        searchResults.innerHTML = '<p style="text-align:center; color:#888;">Please enter a search term.</p>';
+        return;
+    }
 
-    searchResultsData.forEach(result => {
-        if (result.title.toLowerCase().includes(query.toLowerCase())) {
-            const resultItem = document.createElement('div');
-            resultItem.classList.add('result-item');
-            
-            const resultTitle = document.createElement('div');
-            resultTitle.classList.add('result-title');
-            resultTitle.textContent = result.title;
-            
-            const resultUrl = document.createElement('a');
-            resultUrl.classList.add('result-url');
-            resultUrl.href = result.url;
-            resultUrl.textContent = result.url;
-            
+    const matches = searchResultsData.filter(result => 
+        result.title.toLowerCase().includes(q) || (result.desc && result.desc.toLowerCase().includes(q))
+    );
+
+    if (matches.length === 0) {
+        searchResults.innerHTML = '<p style="text-align:center; color:#888;">No results found for "' + query + '".</p>';
+        return;
+    }
+
+    matches.forEach(result => {
+        const resultItem = document.createElement('div');
+        resultItem.classList.add('result-item');
+        
+        const resultTitle = document.createElement('div');
+        resultTitle.classList.add('result-title');
+        resultTitle.textContent = result.title;
+
+        if (result.desc) {
+            const resultDesc = document.createElement('p');
+            resultDesc.style.color = '#666';
+            resultDesc.style.fontSize = '14px';
+            resultDesc.style.margin = '4px 0 8px';
+            resultDesc.textContent = result.desc;
             resultItem.appendChild(resultTitle);
-            resultItem.appendChild(resultUrl);
-            
-            searchResults.appendChild(resultItem);
+            resultItem.appendChild(resultDesc);
+        } else {
+            resultItem.appendChild(resultTitle);
         }
+        
+        const resultUrl = document.createElement('a');
+        resultUrl.classList.add('result-url');
+        resultUrl.href = result.url;
+        resultUrl.textContent = 'View &rarr; ' + result.url;
+        
+        resultItem.appendChild(resultUrl);
+        searchResults.appendChild(resultItem);
     });
 }
 
@@ -132,7 +170,6 @@ searchInput.addEventListener('keydown', event => {
         displaySearchResults(query);
     }
 });
-
     </script>
 </body>
 </html>

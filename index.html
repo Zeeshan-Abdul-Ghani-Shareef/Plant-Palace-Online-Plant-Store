@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Palace – Online Plant Store</title>
+  <meta name="description" content="A web-based plant marketplace enabling users to browse, filter, search, and purchase plants online with cart, wishlist, blogs, and plant care guides.">
+  <meta property="og:title" content="Plant Palace – Online Plant Store">
+  <meta property="og:description" content="A web-based plant marketplace enabling users to browse, filter, search, and purchase plants online with cart, wishlist, blogs, and plant care guides.">
+  <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --primary-green: #2e7d32;
+      --dark-green: #1b5e20;
+      --accent-green: #4caf50;
+      --soft-bg: #f9fbf9;
+    }
+    body {
+      background-color: var(--soft-bg);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .top-bar {
+      background-color: var(--dark-green);
+      color: #e8f5e9;
+      font-size: 13px;
+      padding: 6px 0;
+    }
+    .main-nav {
+      background-color: var(--primary-green);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .brand-logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff !important;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo i {
+      color: #81c784;
+    }
+    .nav-search {
+      position: relative;
+      max-width: 380px;
+      width: 100%;
+    }
+    .nav-search input {
+      width: 100%;
+      border-radius: 20px;
+      border: none;
+      padding: 8px 40px 8px 16px;
+      font-size: 14px;
+      outline: none;
+    }
+    .nav-search button {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--primary-green);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .nav-action-btn {
+      color: #fff;
+      font-size: 18px;
+      position: relative;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-action-btn:hover {
+      background-color: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+    .nav-badge {
+      background-color: #ff5252;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 2px 7px;
+    }
+    .sub-nav {
+      background-color: #256628;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .sub-nav .nav-link {
+      color: #e8f5e9 !important;
+      font-weight: 500;
+      padding: 10px 16px;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+    .sub-nav .nav-link:hover {
+      color: #a5d6a7 !important;
+    }
+    .hero-banner {
+      background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+    }
+    .hero-banner h1 {
+      font-size: 44px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .hero-banner p {
+      font-size: 18px;
+      max-width: 680px;
+      margin: 0 auto 24px;
+      color: #f1f8e9;
+    }
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .cat-btn {
+      background: rgba(255,255,255,0.9);
+      color: #1b5e20;
+      font-weight: 600;
+      border: 2px solid transparent;
+      padding: 8px 18px;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+    }
+    .cat-btn:hover, .cat-btn.active {
+      background: #1b5e20;
+      color: #fff;
+      border-color: #fff;
+    }
+    .section-title {
+      font-weight: 700;
+      color: var(--dark-green);
+      position: relative;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 50px;
+      height: 3px;
+      background-color: var(--accent-green);
+      border-radius: 2px;
+    }
+    .plant-item-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e0e0e0;
+      overflow: hidden;
+      transition: all 0.25s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .plant-item-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      border-color: #c8e6c9;
+    }
+    .img-box {
+      position: relative;
+      height: 220px;
+      background-color: #f1f8e9;
+      overflow: hidden;
+    }
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .plant-item-card:hover .img-box img {
+      transform: scale(1.06);
+    }
+    .category-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(46, 125, 50, 0.9);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 12px;
+      text-transform: capitalize;
+    }
+    .wishlist-heart-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9e9e9e;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: all 0.2s;
+    }
+    .wishlist-heart-btn:hover, .wishlist-heart-btn.active {
+      color: #e53935;
+      background: #ffebee;
+    }
+    .card-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-content h5 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2e7d32;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .card-content p {
+      font-size: 13px;
+      color: #616161;
+      margin-bottom: 12px;
+      flex-grow: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .price-tag {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1b5e20;
+    }
+    .btn-buy {
+      background-color: var(--primary-green);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-buy:hover {
+      background-color: var(--dark-green);
+      color: white;
+    }
+    .feature-badge {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #e8f5e9;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .feature-badge i {
+      font-size: 32px;
+      color: var(--primary-green);
+      margin-bottom: 12px;
+    }
+    .feature-badge h6 {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .feature-badge p {
+      font-size: 13px;
+      color: #757575;
+      margin: 0;
+    }
+    .blog-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e0e0e0;
+      transition: transform 0.2s;
+    }
+    .blog-card:hover {
+      transform: translateY(-4px);
+    }
+    .blog-card img {
+      height: 160px;
+      width: 100%;
+      object-fit: cover;
+    }
+    .blog-card-body {
+      padding: 16px;
+    }
+    .blog-card-body h5 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2e7d32;
+    }
+    .blog-card-body p {
+      font-size: 13px;
+      color: #666;
+    }
+    footer {
+      background-color: #1e392a;
+      color: #c8e6c9;
+      padding: 50px 0 20px;
+      margin-top: 60px;
+    }
+    footer a {
+      color: #a5d6a7;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #2e7d32;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 9999;
+      display: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar info -->
+  <div class="top-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div>
+        <i class="fas fa-truck me-2"></i> Free delivery on orders over ₨5,000 across Pakistan!
+      </div>
+      <div>
+        <a href="contact.html" class="text-white text-decoration-none me-3"><i class="fas fa-headset me-1"></i> Helpline</a>
+        <a href="feedback.html" class="text-white text-decoration-none"><i class="fas fa-comment-dots me-1"></i> Feedback</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="main-nav">
+    <div class="container d-flex justify-content-between align-items-center gap-3">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-seedling"></i>
+        <span>Plant Palace</span>
+      </a>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search indoor, outdoor, succulents...">
+        <button id="searchBtn" type="button"><i class="fas fa-search"></i></button>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="wishlist.html" class="nav-action-btn" title="View Wishlist">
+          <i class="fas fa-heart"></i>
+          <span class="d-none d-md-inline" style="font-size: 14px;">Wishlist</span>
+          <span class="nav-badge" id="wishlistCount">0</span>
+        </a>
+        <a href="checkout.html" class="nav-action-btn" title="View Cart & Checkout">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="d-none d-md-inline" style="font-size: 14px;">Cart</span>
+          <span class="nav-badge" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub Navigation Bar -->
+  <nav class="sub-nav">
+    <div class="container">
+      <ul class="nav justify-content-center justify-content-md-start">
+        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="fas fa-home me-1"></i> Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#catalogSection"><i class="fas fa-leaf me-1"></i> All Plants</a></li>
+        <li class="nav-item"><a class="nav-link" href="filtergallery.html"><i class="fas fa-filter me-1"></i> Filter Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="stylishgallery.html"><i class="fas fa-images me-1"></i> Photo Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="blogs.html"><i class="fas fa-book-open me-1"></i> Plant Blogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fas fa-envelope me-1"></i> Contact Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="feedback.html"><i class="fas fa-star me-1"></i> Reviews</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-banner">
+    <div class="container">
+      <h1>Discover Your Green Sanctuary</h1>
+      <p>Browse our extensive selection of indoor succulents, fresh air purifiers, elegant bonsai, and lush outdoor ornamentals delivered right to your doorstep.</p>
+      
+      <div class="category-pills">
+        <button class="cat-btn active" data-category="all">All Categories</button>
+        <button class="cat-btn" data-category="Cactus & Succulents">Cactus & Succulents</button>
+        <button class="cat-btn" data-category="Air Purifiers">Air Purifiers</button>
+        <button class="cat-btn" data-category="One of a Kind">One of a Kind</button>
+        <button class="cat-btn" data-category="Ferns & Creepers">Ferns & Creepers</button>
+        <button class="cat-btn" data-category="out_door">Outdoor Plants</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Features -->
+  <section class="container py-4">
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="feature-badge">
+          <i class="fas fa-shipping-fast"></i>
+          <h6>Fast Delivery</h6>
+          <p>Carefully potted & packaged</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feature-badge">
+          <i class="fas fa-shield-alt"></i>
+          <h6>Healthy Guarantee</h6>
+          <p>100% fresh plant replacement</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feature-badge">
+          <i class="fas fa-hand-holding-heart"></i>
+          <h6>Plant Care Advice</h6>
+          <p>Free tips for every species</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feature-badge">
+          <i class="fas fa-tags"></i>
+          <h6>Best Local Pricing</h6>
+          <p>Affordable nursery rates</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog -->
+  <main class="container my-4" id="catalogSection">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+      <div>
+        <h2 class="section-title">Plant Marketplace</h2>
+        <p class="text-muted mb-0" id="resultsCount">Showing all plants</p>
+      </div>
+      <div class="d-flex gap-2">
+        <select id="sortSelect" class="form-select form-select-sm" style="width: auto;">
+          <option value="default">Sort by: Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row g-4" id="plantGrid">
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-success" role="status">
+          <span class="visually-hidden">Loading plants...</span>
+        </div>
+        <p class="mt-2 text-muted">Loading plant catalog...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Plant Care Blogs Section -->
+  <section class="container my-5 py-3">
+    <h2 class="section-title">Green Living & Plant Guides</h2>
+    <div class="row g-4 mt-1">
+      <div class="col-md-4">
+        <div class="blog-card h-100">
+          <img src="https://www.realsimple.com/thmb/adgWR14y0FVrBI4vmowHtoAFo34=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/low-light-plants-GettyImages-1360510675-50ad3d1ad95942ecaed5e4cee84f7572.jpg" alt="Low Light Plants">
+          <div class="blog-card-body">
+            <h5>10 Plants for Low Light</h5>
+            <p>Bring vitality to darker rooms with resilient plants that thrive under soft indirect sunlight.</p>
+            <a href="blog1.html" class="btn btn-outline-success btn-sm">Read Article</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="blog-card h-100">
+          <img src="https://images.squarespace-cdn.com/content/v1/61f8a6516a1ef71229b452a0/3439d2c6-303e-4d83-bd7a-332b2c531cba/5cb6c-image-asset.jpeg" alt="Propagating Succulents">
+          <div class="blog-card-body">
+            <h5>Propagating Succulents</h5>
+            <p>Simple step-by-step techniques to multiply your succulent varieties at home with ease.</p>
+            <a href="blog2.html" class="btn btn-outline-success btn-sm">Read Article</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="blog-card h-100">
+          <img src="https://www.thespruce.com/thmb/bW_aNpJmmnM0a_ySCdsYanFuAEM=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/_DSC58741-476b7f7ef66d44ba8ce33cbc0d7b8dd4.jpg" alt="Healing Power of Aloe">
+          <div class="blog-card-body">
+            <h5>Healing Power of Aloe Vera</h5>
+            <p>Explore centuries-old natural remedies, topical hydration, and indoor air qualities of Aloe.</p>
+            <a href="blogs.html" class="btn btn-outline-success btn-sm">Read Article</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <h4 class="text-white mb-3"><i class="fas fa-seedling text-success me-2"></i>Plant Palace</h4>
+          <p>Your one-stop destination for botanical excellence. We offer a rich variety of hand-selected indoor succulents, air purifying plants, unique bonsai, and garden varieties.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#" class="text-white fs-5"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="text-white fs-5"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white fs-5"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="text-white fs-5"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="text-white mb-3">Quick Links</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="index.html">Home</a></li>
+            <li class="mb-2"><a href="#catalogSection">Catalog</a></li>
+            <li class="mb-2"><a href="filtergallery.html">Filter Gallery</a></li>
+            <li class="mb-2"><a href="stylishgallery.html">Stylish Gallery</a></li>
+            <li class="mb-2"><a href="wishlist.html">My Wishlist</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="text-white mb-3">Plant Care</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="blogs.html">Aloe Vera Guide</a></li>
+            <li class="mb-2"><a href="blog1.html">Low Light Care</a></li>
+            <li class="mb-2"><a href="blog2.html">Succulent Guide</a></li>
+            <li class="mb-2"><a href="blog3.html">Zen Garden</a></li>
+            <li class="mb-2"><a href="counter.html">Page Counter</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-white mb-3">Customer Support</h6>
+          <p class="mb-2"><i class="fas fa-map-marker-alt me-2 text-success"></i> Plant Palace Nurseries, Main Avenue</p>
+          <p class="mb-2"><i class="fas fa-phone-alt me-2 text-success"></i> +92 (300) 123-4567</p>
+          <p class="mb-3"><i class="fas fa-envelope me-2 text-success"></i> support@plantpalace.local</p>
+          <div class="d-flex gap-2">
+            <a href="contact.html" class="btn btn-outline-light btn-sm">Contact Form</a>
+            <a href="feedback.html" class="btn btn-outline-light btn-sm">Submit Review</a>
+          </div>
+        </div>
+      </div>
+      <div class="border-top border-secondary pt-3 text-center text-muted" style="font-size: 13px;">
+        &copy; 2026 Plant Palace – Online Plant Store. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-msg"></div>
+
+  <script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let allPlants = [];
+    let currentCategory = 'all';
+
+    // Badge counters
+    function updateBadgeCounts() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+      const totalCartQty = cart.reduce((acc, item) => acc + (item.quantity || 1), 0);
+      document.getElementById('cartCount').textContent = totalCartQty;
+      document.getElementById('wishlistCount').textContent = wishlist.length;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2500);
+    }
+
+    // Parse numeric price from PKR string "₨3,588.00"
+    function parsePrice(priceStr) {
+      if (!priceStr) return 0;
+      const clean = priceStr.replace(/[^0-9.]/g, '');
+      return parseFloat(clean) || 0;
+    }
+
+    // Load products from product.json
+    async function loadProducts() {
+      try {
+        const response = await fetch('product.json');
+        const data = await response.json();
+        
+        allPlants = [];
+        let globalId = 1;
+        for (const [categoryName, items] of Object.entries(data)) {
+          items.forEach(item => {
+            allPlants.push({
+              id: item.products_id ? `${categoryName}-${item.products_id}` : `p-${globalId}`,
+              name: item.products_name || 'Plant Variety',
+              description: item.products_description || 'Healthy indoor/outdoor potted plant.',
+              price: item.products_price || '₨2,500.00',
+              img: item.products_img ? item.products_img.trim() : 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=500&q=80',
+              category: categoryName
+            });
+            globalId++;
+          });
+        }
+        renderPlants();
+      } catch (err) {
+        console.error('Error loading products:', err);
+        document.getElementById('plantGrid').innerHTML = `
+          <div class="col-12 text-center py-4">
+            <p class="text-danger">Failed to load plant catalog. Please refresh.</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderPlants() {
+      const grid = document.getElementById('plantGrid');
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+      const sortValue = document.getElementById('sortSelect').value;
+      const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+      const wishlistIds = new Set(wishlist.map(w => w.id));
+
+      let filtered = allPlants.filter(plant => {
+        const matchesCategory = currentCategory === 'all' || plant.category === currentCategory;
+        const matchesSearch = plant.name.toLowerCase().includes(searchTerm) || 
+                              plant.description.toLowerCase().includes(searchTerm) ||
+                              plant.category.toLowerCase().includes(searchTerm);
+        return matchesCategory && matchesSearch;
+      });
+
+      // Sorting
+      if (sortValue === 'price-asc') {
+        filtered.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+      } else if (sortValue === 'price-desc') {
+        filtered.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
+      } else if (sortValue === 'name-asc') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      document.getElementById('resultsCount').textContent = `Showing ${filtered.length} plant${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <i class="fas fa-search fs-1 text-muted mb-3"></i>
+            <h5>No matching plants found</h5>
+            <p class="text-muted">Try a different search term or category filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(plant => {
+        const isWishlisted = wishlistIds.has(plant.id);
+        const encodedPlant = encodeURIComponent(JSON.stringify(plant));
+        return `
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <div class="plant-item-card">
+              <div class="img-box">
+                <span class="category-tag">${plant.category}</span>
+                <button class="wishlist-heart-btn ${isWishlisted ? 'active' : ''}" 
+                        onclick="toggleWishlist('${plant.id}')" 
+                        title="Add to Wishlist">
+                  <i class="fas fa-heart"></i>
+                </button>
+                <img src="${plant.img}" alt="${plant.name}" onerror="this.src='https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=500&q=80'">
+              </div>
+              <div class="card-content">
+                <h5>${plant.name}</h5>
+                <p title="${plant.description}">${plant.description}</p>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                  <span class="price-tag">${plant.price}</span>
+                  <button class="btn-buy" onclick="addToCart('${plant.id}')">
+                    <i class="fas fa-cart-plus me-1"></i> Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCart(plantId) {
+      const plant = allPlants.find(p => p.id === plantId);
+      if (!plant) return;
+
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const existing = cart.find(item => item.id === plantId);
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({
+          id: plant.id,
+          name: plant.name,
+          price: parsePrice(plant.price),
+          priceDisplay: plant.price,
+          image: plant.img,
+          quantity: 1
+        });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateBadgeCounts();
+      showToast(`Added "${plant.name}" to cart!`);
+    }
+
+    function toggleWishlist(plantId) {
+      const plant = allPlants.find(p => p.id === plantId);
+      if (!plant) return;
+
+      let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+      const index = wishlist.findIndex(item => item.id === plantId);
+      if (index >= 0) {
+        wishlist.splice(index, 1);
+        showToast(`Removed from wishlist`);
+      } else {
+        wishlist.push({
+          id: plant.id,
+          name: plant.name,
+          price: parsePrice(plant.price),
+          priceDisplay: plant.price,
+          image: plant.img,
+          link: `product.html`
+        });
+        showToast(`Added "${plant.name}" to wishlist!`);
+      }
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+      updateBadgeCounts();
+      renderPlants();
+    }
+
+    // Category filter button handling
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.getAttribute('data-category');
+        renderPlants();
+      });
+    });
+
+    // Search handling
+    document.getElementById('searchInput').addEventListener('input', renderPlants);
+    document.getElementById('searchBtn').addEventListener('click', renderPlants);
+    document.getElementById('sortSelect').addEventListener('change', renderPlants);
+
+    // Initial setup
+    updateBadgeCounts();
+    loadProducts();
+  </script>
+</body>
+</html>

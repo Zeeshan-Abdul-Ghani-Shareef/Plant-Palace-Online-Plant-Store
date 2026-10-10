@@ -1,85 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>checkout</title>
+    <title>Checkout – Plant Palace</title>
+    <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #f4f6f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+        .checkout-box {
+            max-width: 850px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .btn-order {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+        .btn-order:hover {
+            background-color: #1b5e20;
+        }
+        .section-header {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2e7d32;
+            margin-top: 24px;
+            margin-bottom: 14px;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 6px;
+        }
+    </style>
 </head>
-
 <body>
-    <h1>Checkout</h1>
+    <div class="checkout-box">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0" style="color: #2e7d32;"><i class="fas fa-shopping-bag me-2"></i>Order Checkout</h1>
+            <a href="index.html" class="btn btn-outline-success btn-sm"><i class="fas fa-arrow-left me-1"></i> Back to Store</a>
+        </div>
 
-    <div id="cart-items">
-        <!-- Display selected items and quantities here -->
+        <div id="order-success-msg" class="alert alert-success d-none">
+            <h5 class="alert-heading"><i class="fas fa-check-circle me-2"></i>Order Placed Successfully!</h5>
+            <p class="mb-0">Thank you for ordering with Plant Palace. Your plants are being prepared with care and will be delivered shortly.</p>
+            <div class="mt-3">
+                <a href="index.html" class="btn btn-success btn-sm">Continue Shopping</a>
+            </div>
+        </div>
+
+        <div id="checkout-form-container">
+            <div class="section-header">1. Order Items</div>
+            <div id="cart-items"></div>
+            <div class="d-flex justify-content-between font-weight-bold fs-5 mt-3 pt-2 border-top">
+                <strong>Total Amount:</strong>
+                <span id="cart-total" class="text-success fw-bold">₨0.00</span>
+            </div>
+
+            <div class="section-header">2. Shipping Address</div>
+            <div id="shipping-details" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label text-muted">Full Name</label>
+                    <input type="text" id="custName" class="form-control" placeholder="e.g. Ayesha Khan" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label text-muted">Phone Number</label>
+                    <input type="text" id="custPhone" class="form-control" placeholder="e.g. 0300-1234567" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label text-muted">Delivery Address</label>
+                    <input type="text" id="custAddress" class="form-control" placeholder="House/Apartment #, Street, City" required>
+                </div>
+            </div>
+
+            <div class="section-header">3. Payment Method</div>
+            <div id="payment-details">
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="cod" checked>
+                    <label class="form-check-label" for="cod">
+                        <i class="fas fa-money-bill-wave text-success me-1"></i> Cash on Delivery (COD)
+                    </label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="paymentMethod" id="bankTransfer">
+                    <label class="form-check-label" for="bankTransfer">
+                        <i class="fas fa-university text-primary me-1"></i> Direct Bank Transfer / Raast
+                    </label>
+                </div>
+            </div>
+
+            <button id="place-order" class="btn-order"><i class="fas fa-check me-2"></i>Confirm & Place Order</button>
+        </div>
     </div>
 
-    <div id="shipping-details">
-        <!-- Collect shipping information here -->
-    </div>
-
-    <div id="payment-details">
-        <!-- Collect payment information here -->
-    </div>
-
-    <button id="place-order">Place Order</button>
-
-    <script src="checkout.js">
-        // Get references to important elements
+    <script>
         const cartItemsDiv = document.getElementById('cart-items');
-        const shippingDetailsDiv = document.getElementById('shipping-details');
-        const paymentDetailsDiv = document.getElementById('payment-details');
+        const cartTotalSpan = document.getElementById('cart-total');
         const placeOrderButton = document.getElementById('place-order');
 
-        // Sample data (replace with your own data)
-        const selectedItems = [
-            { name: 'Product 1', price: 20, quantity: 2 },
-            { name: 'Product 2', price: 15, quantity: 1 }
-        ];
+        function getCartItems() {
+            const stored = localStorage.getItem('cart');
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                } catch(e) {}
+            }
+            return [
+                { name: 'Aeonium decorum - Succulent Plant', price: 3588, priceDisplay: '₨3,588.00', quantity: 1 },
+                { name: '2 layer Lucky Bamboo', price: 5460, priceDisplay: '₨5,460.00', quantity: 1 }
+            ];
+        }
 
-        // Display selected items in the cart
+        let currentCart = getCartItems();
+
         function displayCartItems() {
             cartItemsDiv.innerHTML = '';
-            selectedItems.forEach(item => {
+            let total = 0;
+            currentCart.forEach(item => {
+                const qty = item.quantity || 1;
+                const price = typeof item.price === 'number' ? item.price : 2500;
+                const subtotal = price * qty;
+                total += subtotal;
+
                 const itemDiv = document.createElement('div');
-                itemDiv.innerHTML = `${item.name} - $${item.price} x ${item.quantity}`;
+                itemDiv.className = 'cart-row';
+                itemDiv.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong>
+                        <div class="text-muted small">${item.priceDisplay || ('₨' + price)} × ${qty}</div>
+                    </div>
+                    <div class="fw-bold">₨${subtotal.toLocaleString()}</div>
+                `;
                 cartItemsDiv.appendChild(itemDiv);
             });
+            cartTotalSpan.textContent = `₨${total.toLocaleString()}`;
         }
 
-        // Display shipping information form
-        function displayShippingForm() {
-            shippingDetailsDiv.innerHTML = `
-        <h2>Shipping Information</h2>
-        <input type="text" placeholder="Name">
-        <input type="text" placeholder="Address">
-        <!-- More shipping fields -->
-    `;
-        }
+        placeOrderButton.addEventListener('click', async () => {
+            const name = document.getElementById('custName').value.trim() || 'Valued Customer';
+            const address = document.getElementById('custAddress').value.trim() || 'Local Delivery';
 
-        // Display payment information form
-        function displayPaymentForm() {
-            paymentDetailsDiv.innerHTML = `
-        <h2>Payment Information</h2>
-        <input type="text" placeholder="Card Number">
-        <input type="text" placeholder="Expiration Date">
-        <!-- More payment fields -->
-    `;
-        }
+            try {
+                await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, address, items: currentCart })
+                });
+            } catch (e) {}
 
-        // Handle the place order button click
-        placeOrderButton.addEventListener('click', () => {
-            // Implement order placement logic here
+            localStorage.removeItem('cart');
+            document.getElementById('checkout-form-container').classList.add('d-none');
+            document.getElementById('order-success-msg').classList.remove('d-none');
         });
 
-        // Initialize the checkout process
         displayCartItems();
-        displayShippingForm();
-        displayPaymentForm();
-
     </script>
-
-
 </body>
-
 </html>

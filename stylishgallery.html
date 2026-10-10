@@ -64,38 +64,49 @@ h1 {
 <body>
     <h1>Stylish Gallery with Filter</h1>
     
+    <div style="text-align: center; margin-bottom: 10px;">
+        <a href="index.html" class="filter-button" style="text-decoration: none; display: inline-block;">&larr; Back to Store</a>
+    </div>
+
     <div id="filter-options" class="filter-container">
         <button class="filter-button active" data-category="all">All</button>
-        <button class="filter-button" data-category="nature">Nature</button>
-        <button class="filter-button" data-category="city">City</button>
-        <button class="filter-button" data-category="architecture">Architecture</button>
+        <button class="filter-button" data-category="succulent">Succulents</button>
+        <button class="filter-button" data-category="indoor">Air Purifiers</button>
+        <button class="filter-button" data-category="outdoor">Outdoor</button>
     </div>
     
     <div id="image-gallery" class="gallery-container">
         <!-- Images will be displayed here -->
     </div>
     
-    <script src="script.js">
+    <script>
         const filterButtons = document.querySelectorAll('.filter-button');
 const imageGallery = document.getElementById('image-gallery');
 
-// Sample image data
+// Sample plant image data
 const images = [
-    { url: 'image1.jpg', category: 'nature' },
-    { url: 'image2.jpg', category: 'city' },
-    { url: 'image3.jpg', category: 'architecture' },
-    // More image objects
+    { url: 'https://etree.pk/wp-content/uploads/2021/12/Profile-6-510x509.png', category: 'succulent', title: 'Aeonium decorum' },
+    { url: 'https://etree.pk/wp-content/uploads/2018/03/ETL-eg0006-510x514.jpg', category: 'succulent', title: 'Aeonium kiwi' },
+    { url: 'https://etree.pk/wp-content/uploads/2019/09/Buy-Lucky-Bamboo-Plant-online-in-Karachi-Lahore-Islamabad-and-Pakistan-2-Layers-510x510.jpg', category: 'indoor', title: 'Lucky Bamboo' },
+    { url: 'https://etree.pk/wp-content/uploads/2021/03/aglaonema-red-valentine-5in-in-anna-ceramic.jpg', category: 'indoor', title: 'Aglaonema Red' },
+    { url: 'https://etree.pk/wp-content/uploads/2018/03/Areca-Palm-Tree-510x510.jpg', category: 'outdoor', title: 'Areca Palm' },
+    { url: 'https://etree.pk/wp-content/uploads/2018/03/ETL-1072.jpg', category: 'outdoor', title: 'Sago Palm' }
 ];
 
 // Display images in the gallery
 function displayImages(imagesToShow) {
     imageGallery.innerHTML = '';
     imagesToShow.forEach(image => {
+        const itemDiv = document.createElement('div');
+        itemDiv.classList.add('gallery-item');
         const imgElement = document.createElement('img');
         imgElement.src = image.url;
-        imgElement.alt = image.category;
-        imgElement.classList.add('gallery-item');
-        imageGallery.appendChild(imgElement);
+        imgElement.alt = image.title;
+        imgElement.style.width = '240px';
+        imgElement.style.height = '240px';
+        imgElement.style.objectFit = 'cover';
+        itemDiv.appendChild(imgElement);
+        imageGallery.appendChild(itemDiv);
     });
 }
 
@@ -113,6 +124,7 @@ function initializeGallery() {
     displayImages(images);
 
     filterButtons.forEach(button => {
+        if (!button.hasAttribute('data-category')) return;
         button.addEventListener('click', () => {
             filterButtons.forEach(btn => btn.classList.remove('active'));
             button.classList.add('active');
@@ -126,7 +138,6 @@ function initializeGallery() {
 
 // Start the gallery initialization
 initializeGallery();
-
     </script>
 </body>
 </html>

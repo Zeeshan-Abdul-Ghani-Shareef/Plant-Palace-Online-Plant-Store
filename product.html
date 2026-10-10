@@ -86,38 +86,73 @@ button:hover {
     </style>
 </head>
 <body>
+    <div style="max-width: 800px; margin: 20px auto 10px; display: flex; justify-content: space-between; align-items: center;">
+        <a href="index.html" style="color: #2e7d32; text-decoration: none; font-weight: 600;">&larr; Back to Plant Palace</a>
+        <a href="checkout.html" style="color: #2e7d32; text-decoration: none; font-weight: 600;">Go to Cart &rarr;</a>
+    </div>
     <div class="product-container">
         <div class="product-gallery">
-            <img id="product-image" src="product1.jpg" alt="Product Image">
+            <img id="product-image" src="https://etree.pk/wp-content/uploads/2021/12/Profile-6-510x509.png" alt="Product Image" style="max-height: 340px; object-fit: contain;">
             <div class="thumbnail-container">
-                <img class="thumbnail" src="product1.jpg" alt="Thumbnail 1">
-                <img class="thumbnail" src="product2.jpg" alt="Thumbnail 2">
-                <img class="thumbnail" src="product3.jpg" alt="Thumbnail 3">
+                <img class="thumbnail" src="https://etree.pk/wp-content/uploads/2021/12/Profile-6-510x509.png" alt="Thumbnail 1">
+                <img class="thumbnail" src="https://etree.pk/wp-content/uploads/2018/03/ETL-eg0006-510x514.jpg" alt="Thumbnail 2">
+                <img class="thumbnail" src="https://etree.pk/wp-content/uploads/2018/03/ETL-eg0001-510x625.jpg" alt="Thumbnail 3">
             </div>
         </div>
         <div class="product-details">
-            <h1>Product Title</h1>
-            <p class="price">$49.99</p>
-            <p class="description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tincidunt.</p>
+            <h1 id="product-title">Aeonium decorum – Succulent Plant</h1>
+            <p class="price" id="product-price">₨3,588.00</p>
+            <p class="description" id="product-desc">Aeonium decorum – Succulent Plant is a distinctive plant, usually solitary or slowly clustering as they age. Perfect for bright sunny window sills.</p>
             <button id="add-to-cart">Add to Cart</button>
+            <p id="added-msg" style="color: #2e7d32; font-weight: bold; margin-top: 10px; display: none;">&check; Added to cart successfully!</p>
         </div>
     </div>
-    <script src="script.js">
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const pName = urlParams.get('name');
+        const pPrice = urlParams.get('price');
+        const pDesc = urlParams.get('desc');
+        const pImg = urlParams.get('img');
+
+        if (pName) document.getElementById('product-title').textContent = pName;
+        if (pPrice) document.getElementById('product-price').textContent = pPrice;
+        if (pDesc) document.getElementById('product-desc').textContent = pDesc;
+        if (pImg) {
+            document.getElementById('product-image').src = pImg;
+            document.querySelectorAll('.thumbnail')[0].src = pImg;
+        }
+
         const productImage = document.getElementById('product-image');
-const thumbnails = document.querySelectorAll('.thumbnail');
+        const thumbnails = document.querySelectorAll('.thumbnail');
 
-thumbnails.forEach(thumbnail => {
-    thumbnail.addEventListener('click', () => {
-        const thumbnailSrc = thumbnail.getAttribute('src');
-        productImage.src = thumbnailSrc;
-    });
-});
+        thumbnails.forEach(thumbnail => {
+            thumbnail.addEventListener('click', () => {
+                const thumbnailSrc = thumbnail.getAttribute('src');
+                productImage.src = thumbnailSrc;
+            });
+        });
 
-const addToCartButton = document.getElementById('add-to-cart');
-addToCartButton.addEventListener('click', () => {
-    alert('Product added to cart!');
-});
+        const addToCartButton = document.getElementById('add-to-cart');
+        const addedMsg = document.getElementById('added-msg');
 
+        addToCartButton.addEventListener('click', () => {
+            const currentTitle = document.getElementById('product-title').textContent;
+            const currentPrice = document.getElementById('product-price').textContent;
+            const currentImg = document.getElementById('product-image').src;
+
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart.push({
+                id: 'plant-' + Date.now(),
+                name: currentTitle,
+                priceDisplay: currentPrice,
+                price: parseFloat(currentPrice.replace(/[^0-9.]/g, '')) || 3000,
+                image: currentImg,
+                quantity: 1
+            });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            addedMsg.style.display = 'block';
+            setTimeout(() => { addedMsg.style.display = 'none'; }, 2000);
+        });
     </script>
 </body>
 </html>
